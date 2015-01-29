@@ -1,5 +1,3 @@
-# Hello world!
-
 This example demonstrates how to create and start the simplest possible persistent process. The source files _HelloWorldClient.java_ and _HelloWorldRunnable.java_ are located under _saraswati/examples/helloWorld/src_. The process defined in _HelloWorldRunnable.java_ looks like this:
 
 ```java
