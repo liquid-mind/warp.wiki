@@ -64,7 +64,7 @@ We will demonstrate the persistent capabilities by starting the process, shuttin
 
 In your browser, you should now see the _Simple Listener Process_ in the listening state:
 
-[[images/Screen-Shot-2014-05-26-at-08.43.22.png]]
+[[images/Screen-Shot-2014-05-26-at-08.43.22-.png]]
 
 Click on the process to go to the detail view. The system log shows that the process has been started and has entered the listening state. The stack trace shows that the process has stopped at line 28 in SimpleListenerRunnable.java.
 
