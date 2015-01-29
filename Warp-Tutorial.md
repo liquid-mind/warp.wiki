@@ -14,7 +14,7 @@ Warp has been tested on the following platform:
 * Java 1.7.0_21
 * Apache Ant 1.9.3
 
-Since Warp is written in Java, it may work on other platforms, however some of its internals perform low-level operations that may require further testing. The 1.0 release will of course support a wide range of platforms out of the box.
+Since Warp is written in Java, it _may_ work on other platforms, however some of its internals perform low-level operations that may require further testing. The 1.0 release will of course support a wide range of platforms out of the box.
 
 ## Installation
 
@@ -30,7 +30,7 @@ You should see the following directory structure:
         /examples
         /lib
 
-Switch to the bin directory and start warp:
+Switch to the _bin_ directory and start warp:
 
     cd saraswati/bin
     ./saraswati
@@ -41,11 +41,14 @@ You should see some output like this:
     2014-05-23 12:23:21.565:INFO:oejsh.ContextHandler:main: Started o.e.j.s.ServletContextHandler@3bffb31a{/,null,AVAILABLE}
     2014-05-23 12:23:21.575:INFO:oejs.ServerConnector:main: Started ServerConnector@605bd184{HTTP/1.1}{0.0.0.0:8080}
 
-Make sure that TCP port 8080 on your local machine is free. Alternatively, you can change the port by editing the configuration file saraswati/conf/saraswati-config.xml.
+Make sure that TCP port 8080 on your local machine is free. Alternatively, you can change the port by editing the configuration file _saraswati/conf/saraswati-config.xml_.
 
-Open a browser and point it to localhost:8080—you should see:
+Open a browser and point it to _localhost:8080_—you should see:
 
 [[images/Screen-Shot-2014-05-23-at-13.59.11-.png]]
 
 Initially, there will be no persistent processes to display. You can restart or stop the server by clicking either the _restart server_ or _shutdown server_ button in the top-right corner of the page.
 
+## Examples
+
+The following examples are located in _saraswati/examples_. Make sure that the server is running before invoking any of the ant targets.
