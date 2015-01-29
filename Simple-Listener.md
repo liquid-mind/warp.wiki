@@ -1,4 +1,4 @@
-In this example, we demonstrate what places Warp persistent processes apart from normal Java threads. The source files are located in _saraswati/examples/simpleListener/src_. The process defined in _SimpleListenerRunnable.java_ looks like this:
+In this example, we demonstrate what places Warp persistent processes apart from normal Java threads. The source files are located in _warp/examples/simpleListener/src_. The process defined in _SimpleListenerRunnable.java_ looks like this:
 
 ```java
 @PersistentClass
@@ -58,7 +58,7 @@ public class SimpleListenerClient
 
 We will demonstrate the persistent capabilities by starting the process, shutting down the server, examining the process’s persistent state, restarting the server and then completing the process. To begin, enter the following commands:
 
-    cd /saraswati/examples/simpleListener
+    cd /warp/examples/simpleListener
     ant deploy
     ant start-process
 
@@ -70,7 +70,7 @@ Click on the process to go to the detail view. The system log shows that the pro
 
 Shutdown the server by clicking on the button at the top-right, then enter the following command:
 
-    ls /saraswati/pobjects
+    ls /warp/pobjects
 
 You should see a number of files with names such as:
 
@@ -83,9 +83,9 @@ Where “xxx” is the UUID of the particular process/object. _PersistentProcess
 
 Restart the server by typing:
 
-    ./saraswati
+    ./warp
 
-Then refresh your browser by clicking at the top-left on _Saraswati Admin Console_. Listing the files in _/saraswati/pobjects_ reveals that _PersistentProcessImpl-xxx_ has been removed from persistent storage and swapped back into main memory by the engine. From the point of view of the browser (as well as our client) nothing has changed.
+Then refresh your browser by clicking at the top-left on _Warp Admin Console_. Listing the files in _/warp/pobjects_ reveals that _PersistentProcessImpl-xxx_ has been removed from persistent storage and swapped back into main memory by the engine. From the point of view of the browser (as well as our client) nothing has changed.
 
 Now complete the process by invoking:
 

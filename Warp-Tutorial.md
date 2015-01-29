@@ -22,7 +22,7 @@ You can download warp [here](https://github.com/liquid-mind/warp/releases/downlo
 
 You should see the following directory structure:
 
-    saraswati
+    warp
         /bin
         /conf
         /examples
@@ -30,8 +30,8 @@ You should see the following directory structure:
 
 Switch to the _bin_ directory and start warp:
 
-    cd saraswati/bin
-    ./saraswati
+    cd warp/bin
+    ./warp
 
 You should see some output like this:
 
@@ -39,7 +39,7 @@ You should see some output like this:
     2014-05-23 12:23:21.565:INFO:oejsh.ContextHandler:main: Started o.e.j.s.ServletContextHandler@3bffb31a{/,null,AVAILABLE}
     2014-05-23 12:23:21.575:INFO:oejs.ServerConnector:main: Started ServerConnector@605bd184{HTTP/1.1}{0.0.0.0:8080}
 
-Make sure that TCP port 8080 on your local machine is free. Alternatively, you can change the port by editing the configuration file _saraswati/conf/saraswati-config.xml_.
+Make sure that TCP port 8080 on your local machine is free. Alternatively, you can change the port by editing the configuration file _warp/conf/warp-config.xml_.
 
 Open a browser and point it to _localhost:8080_—you should see:
 
@@ -49,6 +49,6 @@ Initially, there will be no persistent processes to display. You can restart or 
 
 # Examples
 
-The following examples are located in _saraswati/examples_. Make sure that the server is running before invoking any of the ant targets.
+The following examples are located in _warp/examples_. Make sure that the server is running before invoking any of the ant targets.
 
 * [Hello World](Hello-World)
