@@ -18,7 +18,7 @@ Since Warp is written in Java, it may work on other platforms, however some of i
 
 ## Installation
 
-You can download saraswati here. Unpack the software with the following command:
+You can download saraswati [here](https://github.com/liquid-mind/warp/releases/download/v1.0.0-alpha/saraswati-v1.0.0-alpha.tar.gz). Unpack the software with the following command:
 
     tar xzf saraswati-experimental-release.tar.gz
 
@@ -44,3 +44,5 @@ You should see some output like this:
 Make sure that TCP port 8080 on your local machine is free. Alternatively, you can change the port by editing the configuration file saraswati/conf/saraswati-config.xml.
 
 Open a browser and point it to localhost:8080—you should see:
+
+
