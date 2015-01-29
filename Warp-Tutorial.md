@@ -2,7 +2,7 @@
 
 ## Purpose and Target Audience
 
-The Warp persistent process engine allows for Java applications to seamlessly integrate with so-called slow agents—a slow agent is usually a human being, but can also be a high—latency automated system. It achieves this by allowing for special kinds of Java threads—aka persistent processes—that can easily synchronise with these agents and can be swapped into and out of main memory.
+The Warp persistent process engine allows for Java applications to seamlessly integrate with so-called _slow agents_—a slow agent is usually a human being, but can also be a high—latency automated system. It achieves this by allowing for special kinds of Java threads—aka _persistent processes_—that can easily synchronise with these agents and can be swapped into and out of main memory.
 
 While this software is still experimental, most of the features targeted for a 1.0 release are now functional. In the interest of gathering feedback and shaping further development, we have put together this first glimpse. This tutorial is intended for Java developers, particularly those that have experience with enterprise technologies, such as JEE, BPEL, BPMN and UML, since the main application of Warp is to better support business processes in Java.
 
@@ -18,9 +18,9 @@ Since Warp is written in Java, it may work on other platforms, however some of i
 
 ## Installation
 
-You can download saraswati [here](https://github.com/liquid-mind/warp/releases/download/v1.0.0-alpha/saraswati-v1.0.0-alpha.tar.gz). Unpack the software with the following command:
+You can download warp [here](https://github.com/liquid-mind/warp/releases/download/v1.0.0-alpha/warp-v1.0.0-alpha.tar.gz). Unpack the software with the following command:
 
-    tar xzf saraswati-experimental-release.tar.gz
+    tar xzf warp-v1.0.0-alpha.tar.gz
 
 You should see the following directory structure:
 
@@ -30,7 +30,7 @@ You should see the following directory structure:
         /examples
         /lib
 
-Switch to the bin directory and start saraswati:
+Switch to the bin directory and start warp:
 
     cd saraswati/bin
     ./saraswati
@@ -45,4 +45,7 @@ Make sure that TCP port 8080 on your local machine is free. Alternatively, you c
 
 Open a browser and point it to localhost:8080—you should see:
 
+[[images/Screen-Shot-2014-05-23-at-13.59.11-.png]]
+
+Initially, there will be no persistent processes to display. You can restart or stop the server by clicking either the _restart server_ or _shutdown server_ button in the top-right corner of the page.
 
