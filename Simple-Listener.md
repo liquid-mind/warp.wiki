@@ -1,4 +1,4 @@
-In this example, we demonstrate what places Saraswati persistent processes apart from normal Java threads. The source files are located in _saraswati/examples/simpleListener/src_. The process defined in _SimpleListenerRunnable.java_ looks like this:
+In this example, we demonstrate what places Warp persistent processes apart from normal Java threads. The source files are located in _saraswati/examples/simpleListener/src_. The process defined in _SimpleListenerRunnable.java_ looks like this:
 
 ```java
 @PersistentClass
