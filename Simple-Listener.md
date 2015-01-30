@@ -25,9 +25,9 @@ public class SimpleListenerRunnable implements Runnable, Serializable
 }
 ```
 
-The key step here is the invocation of the _listen()_ method—persistent processes communicate with each other and with the outside world by sending and receiving events through _persistent event queues_. Each persistent process has one default event queue.
+The key step here is the invocation of the _listen()_ method---persistent processes communicate with each other and with the outside world by sending and receiving events through _persistent event queues_. Each persistent process has one default event queue.
 
-When a process invokes the _listen()_ method it enters the listening state, a sub-state of _waiting_ (see state diagram above). Processes in the _waiting_ state may be automatically swapped into and out of persistent storage by the process engine. This means, e.g., that our _SimpleListenerRunnable_ may safely remain in the listening state for an extended period of time—indefinitely, in fact—without consuming scarce system resources such as memory and threads.
+When a process invokes the _listen()_ method it enters the listening state, a sub-state of _waiting_ (see state diagram above). Processes in the _waiting_ state may be automatically swapped into and out of persistent storage by the process engine. This means, e.g., that our _SimpleListenerRunnable_ may safely remain in the listening state for an extended period of time---indefinitely, in fact---without consuming scarce system resources such as memory and threads.
 
 In _SimpleListenerClient_ we see that there are two steps to executing the process. The first consists of creating and starting the process, while the second sends an event and waits for the process to complete. This simulates the use case in which a process must wait for a slow agent, such as a person, to complete an external task.
 
@@ -56,7 +56,7 @@ public class SimpleListenerClient
 }
 ```
 
-We will demonstrate the persistent capabilities by starting the process, shutting down the server, examining the process’s persistent state, restarting the server and then completing the process. To begin, enter the following commands:
+We will demonstrate the persistent capabilities by starting the process, shutting down the server, examining the process's persistent state, restarting the server and then completing the process. To begin, enter the following commands:
 
     cd /warp/examples/simpleListener
     ant deploy
@@ -79,7 +79,7 @@ You should see a number of files with names such as:
     PersistentProcessImpl-xxx
     ...
 
-Where “xxx” is the UUID of the particular process/object. _PersistentProcessImpl-xxx_ contains the entire process state for our _Simple Listener Process_ process, including the call stack and program counter. In our case, this means that the state of execution within _run()_ is frozen at the point at which _listen()_ was called.
+Where "xxx" is the UUID of the particular process/object. _PersistentProcessImpl-xxx_ contains the entire process state for our _Simple Listener Process_ process, including the call stack and program counter. In our case, this means that the state of execution within _run()_ is frozen at the point at which _listen()_ was called.
 
 Restart the server by typing:
 

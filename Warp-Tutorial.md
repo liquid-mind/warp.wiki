@@ -1,6 +1,6 @@
 # Purpose and Target Audience
 
-The Warp persistent process engine allows for Java applications to seamlessly integrate with so-called _slow agents_—a slow agent is usually a human being, but can also be a high—latency automated system. It achieves this by allowing for special kinds of Java threads—aka _persistent processes_—that can easily synchronise with these agents and can be swapped into and out of main memory.
+The Warp persistent process engine allows for Java applications to seamlessly integrate with so-called _slow agents_---a slow agent is usually a human being, but can also be a high-latency automated system. It achieves this by allowing for special kinds of Java threads---aka _persistent processes_---that can easily synchronise with these agents and can be swapped into and out of main memory.
 
 While this software is still experimental, most of the features targeted for a 1.0 release are now functional. In the interest of gathering feedback and shaping further development, we have put together this first glimpse. This tutorial is intended for Java developers, particularly those that have experience with enterprise technologies, such as JEE, BPEL, BPMN and UML, since the main application of Warp is to better support business processes in Java.
 
@@ -41,7 +41,7 @@ You should see some output like this:
 
 Make sure that TCP port 8080 on your local machine is free. Alternatively, you can change the port by editing the configuration file _warp/conf/warp-config.xml_.
 
-Open a browser and point it to _localhost:8080_—you should see:
+Open a browser and point it to _localhost:8080_---you should see:
 
 [[images/Screen-Shot-2014-05-23-at-13.59.11-.png]]
 

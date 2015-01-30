@@ -38,7 +38,7 @@ Persistent processes are managed through the _PProcessManager_ interface, which 
 
 To execute this example, type the following commands:
 
-    cd /saraswati/examples/helloWorld
+    cd /warp/examples/helloWorld
     ant deploy
     ant run
 
@@ -58,6 +58,6 @@ Click on the process to go to the detail page. Here you will see a number of key
 
 [[images/Screen-Shot-2014-05-23-at-13.52.01-.png]]
 
-Persistent processes share a number of states with Java threads—such as _new_, _running_, _waiting_—but because of their special capabilities, they also have some additional states. Those displayed in blue represent currently active states. Since some states are composite (i.e., nested) states, you may see more than one active state at any given time.
+Persistent processes share a number of states with Java threads---such as _new_, _running_, _waiting_---but because of their special capabilities, they also have some additional states. Those displayed in blue represent currently active states. Since some states are composite (i.e., nested) states, you may see more than one active state at any given time.
 
 Click the back button on your browser to return to the detail view. Notice that there are two log files associated with the process. Click on the [+|-] symbol next to _System Log_ to see an audit trail of events that took place within this process. Notice the output in _Application Log_ produced by our _HelloWorldRunnable_ class.

@@ -1,6 +1,6 @@
-During execution, a persistent process may need to access a variety of resources, such as files, network connections and database transactions. Imagine what would happen if, say, we were to begin a database transaction immediately before invoking the _listen()_ method: since slow agents are by definition slow, there is a high likelihood that the transaction would no longer be valid by the time _listen()_ returns. To avoid this, Saraswati introduces the notion of _volatile resources_ and _process volatility_.
+During execution, a persistent process may need to access a variety of resources, such as files, network connections and database transactions. Imagine what would happen if, say, we were to begin a database transaction immediately before invoking the _listen()_ method: since slow agents are by definition slow, there is a high likelihood that the transaction would no longer be valid by the time _listen()_ returns. To avoid this, Warp introduces the notion of _volatile resources_ and _process volatility_.
 
-A volatile resource is one that can neither be persisted nor safely held for an extended period of time. The aforementioned examples fall into this category, but also less obvious “resources” such as non-persistent or non-serializable Java classes. To accommodate volatile resources, Saraswati introduces the special states _volatile_ or _stable_—at any given time, a process must be in exactly one of these states. Methods in persistent classes may use the _@PersistentMethod_ annotation to declare their volatility. To illustrate, let’s look at the persistent process defined in _/saraswati/examples/volatilityBasic_:
+A volatile resource is one that can neither be persisted nor safely held for an extended period of time. The aforementioned examples fall into this category, but also less obvious "resources" such as non-persistent or non-serializable Java classes. To accommodate volatile resources, Warp introduces the special states _volatile_ or _stable_---at any given time, a process must be in exactly one of these states. Methods in persistent classes may use the _@PersistentMethod_ annotation to declare their volatility. To illustrate, let's look at the persistent process defined in _/warp/examples/volatilityBasic_:
 
 ```java
 @PersistentClass
@@ -45,11 +45,11 @@ public class VolatilityBasicRunnable implements Runnable, Serializable
 }
 ```
 
-Here, _accessVolatileResource()_ prints a line from a file and is thus declared a _volatile_ method. When _run()_ invokes _accessVolatileResource()_, the engine automatically sets the process’s volatility to _volatile_. The process remains in this state for the duration of the method, after which it reverts to whatever state was previously in effect (in this case, _stable_). As a result, the persistent process cannot be passivated as long as _accessVolatileResource()_ is executing.
+Here, _accessVolatileResource()_ prints a line from a file and is thus declared a _volatile_ method. When _run()_ invokes _accessVolatileResource()_, the engine automatically sets the process's volatility to _volatile_. The process remains in this state for the duration of the method, after which it reverts to whatever state was previously in effect (in this case, _stable_). As a result, the persistent process cannot be passivated as long as _accessVolatileResource()_ is executing.
 
 You can try out the example with these commands:
 
-    cd /saraswati/examples/volatilityBasic
+    cd /warp/examples/volatilityBasic
     ant deploy
     ant run
 
@@ -67,7 +67,7 @@ All transitions are legal, except the transition from _volatile_ to _stable_ whi
 
 The example located in _volatilityCases_ demonstrates the four possible transitions; you can try it with these commands:
 
-    cd /saraswati/examples/volatilityCases
+    cd /warp/examples/volatilityCases
     ant deploy
     ant run
 
@@ -84,11 +84,11 @@ If a super class declares a method with a given volatility, a sub class may over
 
 In contrast to the invocation rules, which are checked dynamically at runtime, the polymorphic rules are checked statically by the class loader. Any illegal volatility causes the class verifier to throw a _VolatilityException_ (note however that this feature is not yet supported; see Current Limitations).
 
-It’s worth mentioning that the volatility of a method is the volatility of the method that is _actually_ invoked _after_ polymorphic resolution. Thus, given a super class c1 with a method m1 that is extended by a sub class c2 with an overriding method m2, invoking c1.m1 on an instance of c2 will result in the volatility being taken from c2.m2. By the same token, invoking super.m1 from any instance method of c2 will result in the volatility being taken from c1.m1.
+It's worth mentioning that the volatility of a method is the volatility of the method that is _actually_ invoked _after_ polymorphic resolution. Thus, given a super class c1 with a method m1 that is extended by a sub class c2 with an overriding method m2, invoking c1.m1 on an instance of c2 will result in the volatility being taken from c2.m2. By the same token, invoking super.m1 from any instance method of c2 will result in the volatility being taken from c1.m1.
 
 The example located in _volatilityPolymorphic_ demonstrates these polymorphic principals. Use the following commands to run:
 
-    cd /saraswati/examples/volatilityPolymorphic
+    cd /warp/examples/volatilityPolymorphic
     ant deploy
     ant run
 
@@ -114,15 +114,15 @@ Of course, if a _volatile_ method invokes a _dynamic_ method that in turn invoke
 
 The example in volatilityDynamic illustrates these ideas:
 
-    cd /saraswati/examples/volatilityDynamic
+    cd /warp/examples/volatilityDynamic
     ant deploy
     ant run
 
 # Initial Volatility
 
-We have seen how a process’s volatility is determined by the volatility of the currently executing method and how _dynamic_ methods take on whatever volatility is in effect when they are invoked. But where does this all start? What is the first, or _initial_ volatility of a given process?
+We have seen how a process's volatility is determined by the volatility of the currently executing method and how _dynamic_ methods take on whatever volatility is in effect when they are invoked. But where does this all start? What is the first, or _initial_ volatility of a given process?
 
-Persistent processes, like threads, begin with the _run()_ or _call()_ methods defined in the _Runnable_ or _Callable_ interfaces, respectively. If the initial _run()_/_call()_ method is declared either _stable_ or _volatile_, then the initial volatility is set accordingly. However, if the initial method is _dynamic_, then there is no way for the engine to know that method’s (runtime) volatility, since there is nothing that comes before it. This is where the rules for determining the initial volatility come into play:
+Persistent processes, like threads, begin with the _run()_ or _call()_ methods defined in the _Runnable_ or _Callable_ interfaces, respectively. If the initial _run()_/_call()_ method is declared either _stable_ or _volatile_, then the initial volatility is set accordingly. However, if the initial method is _dynamic_, then there is no way for the engine to know that method's (runtime) volatility, since there is nothing that comes before it. This is where the rules for determining the initial volatility come into play:
 
 | Condition                                                                                  | Rule                                               |
 |--------------------------------------------------------------------------------------------|----------------------------------------------------|
@@ -133,6 +133,6 @@ Persistent processes, like threads, begin with the _run()_ or _call()_ methods d
 
 The example in _volatilityInitial_ demonstrates these four cases:
 
-    cd /saraswati/examples/volatilityInitial
+    cd /warp/examples/volatilityInitial
     ant deploy
     ant run

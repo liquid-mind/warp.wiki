@@ -1,4 +1,4 @@
-In this example I’ll show how Warp can be used to improve the way high-level processes are designed. The source files are located in _warp/examples/polymorphicProcess/src_. This time, the process is defined as a class hierarchy beginning with _AbstractProcess_:
+In this example I'll show how Warp can be used to improve the way high-level processes are designed. The source files are located in _warp/examples/polymorphicProcess/src_. This time, the process is defined as a class hierarchy beginning with _AbstractProcess_:
 
 ```java
 @PersistentClass
@@ -92,9 +92,9 @@ public class SemiAutomatedProcess extends DefaultProcess
 }
 ```
 
-In our example, _startExternalProcess()_ doesn’t actually do anything, but in a real-world example, this would be the place where you would, e.g., notify a user by email to take some action.
+In our example, _startExternalProcess()_ doesn't actually do anything, but in a real-world example, this would be the place where you would, e.g., notify a user by email to take some action.
 
-A key feature of the Warp persistent process engine is that it allows a process such as _AbstractProcess_ to not care about how its methods are implemented: it invokes _processStep2()_ as if it were a regular Java method, even though _processStep2()_‘s behaviour may be performed either by a machine or by a person. This would not be possible with a normal Java thread, or rather: it would not be feasible, since each waiting process would automatically lock the thread and all of its resources. In this way, Warp allows for _all_ behaviour—whether performed by _machines_ or by _people_, or some combination of the two—to be modelled as Java methods. And as a result, high-level, semi-automated processes, such as _AbstractProcess_ can be expressed as easily as low-level, fully-automated processes.
+A key feature of the Warp persistent process engine is that it allows a process such as _AbstractProcess_ to not care about how its methods are implemented: it invokes _processStep2()_ as if it were a regular Java method, even though _processStep2()_'s behaviour may be performed either by a machine or by a person. This would not be possible with a normal Java thread, or rather: it would not be feasible, since each waiting process would automatically lock the thread and all of its resources. In this way, Warp allows for _all_ behaviour---whether performed by _machines_ or by _people_, or some combination of the two---to be modelled as Java methods. And as a result, high-level, semi-automated processes, such as _AbstractProcess_ can be expressed as easily as low-level, fully-automated processes.
 
 In addition to being always fully-automated or always semi-automated, processes may dynamically choose how to perform a task based on runtime data; for example:
 
