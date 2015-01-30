@@ -1,5 +1,3 @@
-Polymorphic Process
-
 In this example I’ll show how Warp can be used to improve the way high-level processes are designed. The source files are located in _warp/examples/polymorphicProcess/src_. This time, the process is defined as a class hierarchy beginning with _AbstractProcess_:
 
 ```java
