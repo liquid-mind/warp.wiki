@@ -1,5 +1,3 @@
-Suspend/Resume/Cancel
-
 In the early days of Java, the _java.lang.Thread_ class defined methods for suspending, resuming and stopping threads. These methods have since been deprecated (see [Why are Thread.stop, Thread.suspend and Thread.resume Deprecated?](http://docs.oracle.com/javase/7/docs/technotes/guides/concurrency/threadPrimitiveDeprecation.html) ). The issue is that these methods can cause a thread to release any monitors it may have acquired, thereby leaving the associated resources in an inconsistent state.
 
 Saraswati’s approach is intrinsically different, as it does not allow for persistent processes to hold locks on monitors, but rather it uses a combination of messaging and transactions to synchronise processes and protect resources. Both mechanisms are intrinsically atomic, meaning that they are guaranteed to either execute completely or not at all. As a result, persistent processes do not suffer from the same consistency issues as Java threads and can therefore be safely suspended, resumed and cancelled.
